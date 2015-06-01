@@ -14,9 +14,10 @@ ground state:
 excited state:  
 * CIS
 * CIS(D)
-* EE-EOM-CCSD
-* EE-EOM-MP2
-* EE-EOM-MP2
+* EE-EOM-CCSD left/right with transition moments
+* EE-EOM-MP2 left/right
+* EE-EOM-linCCD left/right
+* EE-EOM-linCCSD left/right
 
 # Ground State Jobflows
 ## SCF
