@@ -1,6 +1,23 @@
 
 # Ground state methods
 
+The Aces4 capabilities include:
+
+ground state:  
+* Restricted Hartree-Fock
+* Direct MP2
+* linCCD
+* linCCSD
+* CCSD+lambda with first-order properties
+* CCSD(T)
+* MCPT(2)
+excited state:  
+* CIS
+* CIS(D)
+* EE-EOM-CCSD
+* EE-EOM-MP2
+* EE-EOM-MP2
+
 # Ground State Jobflows
 ## SCF
 SIAL_PROGRAM = scf_rhf_coreh.siox
