@@ -1,5 +1,15 @@
-# MacBook Pro (Retina, 13-inch, Early 2015) OS X 10.10.3 i7
+Compilation Table of Contents
 
+* [MacBook Pro](#MacBook-Pro)
+* [DOD HiPerGator @ University of Florida](#HiPerGator)
+* [DOD Garnet Cray XE6](#garnet.erdc.hpc.mil)
+* [DOD Haise IBM iDataPlex](#haise.navo.hpc.mil)
+* [DOE Titan Cray XK7](#titan)
+
+---
+# MacBook Pro 
+
+* (Retina, 13-inch, Early 2015) OS X 10.10.3 i7
 * Apple LLVM version 6.1.0 (clang-602.0.53) (based on LLVM 3.6.0svn)
 * gfortran version 5.0.0 20141005 (experimental) (GCC)
 * open-mpi/1.8.4_1 (brew)
@@ -14,6 +24,7 @@
 ## cmake serial version
     CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
 
+---
 # HiPerGator
 
 * <http://hpc.ufl.edu>
@@ -44,8 +55,10 @@
 ## autoconf optimized with TAU
     ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
 
-# garnet.erdc.hpc.mil Cray XE6 - 1.5 PFLOPS
+---
+# garnet.erdc.hpc.mil 
 
+* Cray XE6 - 1.5 PFLOPS
 * <http://www.erdc.hpc.mil/>
 
     module load PrgEnv-pgi 
@@ -76,8 +89,10 @@
 ## cmake optimized
     CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
 
-# haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
+---
+# haise.navo.hpc.mil 
 
+* IBM iDataPlex - 435 TFLOPS
 * <http://www.navydsrc.hpc.mil/>
 
     module load mkl
@@ -93,8 +108,10 @@
 LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
-# Titan Cray XK7
+---
+# Titan 
 
+* Cray XK7
 * <https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/>
 
     module load cmake/2.8.11.2
@@ -119,6 +136,7 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 ## cmake automatic optimized
     cmake -DCMAKE_BUILD_TYPE=Release ../
 
+---
 #  EXPERIMENTAL AT OWN RISK spirit
     Currently Loaded Modulefiles:
     1) costinit                       5) papi/5.3.0                     9) /app/startup/chgaccnt.module
