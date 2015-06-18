@@ -70,7 +70,7 @@
     17) ccm/2.2.0-1.0402.46086.4.120
 
 ## cmake optimized
-`CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../`
+    CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
 
 # haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
@@ -94,6 +94,7 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
     3) /app/startup/alias.module      7) mpt/2.11
     4) gamess/05dec14                 8) /app/startup/login.module
 
+## autoconf optimized
     ../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
 
 # EXPERIMENTAL AT OWN RISK kilrain.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
