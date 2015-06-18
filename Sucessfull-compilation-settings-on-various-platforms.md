@@ -1,7 +1,7 @@
 Compilation Table of Contents
 
-* [MacBook Pro](#MacBook-Pro)
-* [HiPerGator @ University of Florida](#HiPerGator)
+* [MacBook Pro](#macbook-pro)
+* [HiPerGator @ University of Florida](#hipergator)
 * [DOD Garnet Cray XE6](#garneterdchpcmil)
 * [DOD Haise IBM iDataPlex](#haisenavohpcmil)
 * [DOE Titan Cray XK7](#titan)
