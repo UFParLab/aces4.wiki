@@ -6,13 +6,13 @@
 * cmake from brew
 
 ## autoconf with debug
-../configure CFLAGS="-g -O0 -ftrapv" CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" CC=mpicc CXX=mpic++ FC=mpif90 F77=mpif90
+    ../configure CFLAGS="-g -O0 -ftrapv" CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" CC=mpicc CXX=mpic++ FC=mpif90 F77=mpif90
 
 ## cmake with debug
-CFLAGS="-O0 -ftrapv -fshow-source-location" CXXFLAGS="-O0 -ftrapv -fshow-source-location" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+    CFLAGS="-O0 -ftrapv -fshow-source-location" CXXFLAGS="-O0 -ftrapv -fshow-source-location" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
 
 ## cmake serial version
-CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
+    CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
 
 # hipergator
 
@@ -31,16 +31,16 @@ CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all"
     5) tau/2.23       10) geos/3.3.8     15) netcdf/4.2      20) libxslt/1.1.28
 
 ## cmake optimized
-FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
+    FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
 
 ## autoconf optimized
-../configure FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-xHost" CXXFLAGS=" -xHost" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
+    ../configure FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-xHost" CXXFLAGS=" -xHost" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
 
 ## cmake debug
-CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+    CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
 
 ## autoconf optimized with TAU
-../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
 
 # garnet.erdc.hpc.mil Cray XE6 - 1.5 PFLOPS
 
@@ -70,7 +70,7 @@ CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="
    17) ccm/2.2.0-1.0402.46086.4.120
 
 ## cmake optimized
-CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
+    CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
 
 # haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
@@ -83,12 +83,12 @@ CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-M
     3) compiler/intel/14.0       6) java64/jdk/1.7
 
 ## autoconf optimized
-./configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++
+    ./configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++
 LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
 #  EXPERIMENTAL AT OWN RISK spirit
-../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
+    ../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
 
 # EXPERIMENTAL AT OWN RISK kilrain.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
@@ -98,4 +98,4 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
     3) compiler/intel/14.0       6) java64/jdk/1.7
 
 ## autoconf optimized
-../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
