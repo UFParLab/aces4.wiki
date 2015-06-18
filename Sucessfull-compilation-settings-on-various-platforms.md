@@ -60,17 +60,17 @@
     7) udreg/2.3.2-1.0402.7546.1.5.gem         24) switch/1.0-1.0402.45840.2.63.gem
     8) ugni/5.0-1.0402.7551.1.10.gem           25) xe-sysroot/4.2.34
     9) pmi/5.0.1-1.0000.9799.94.9.gem          26) atp/1.7.1
-   10) dmapp/4.0.1-1.0402.7784.4.1.gem         27) PrgEnv-pgi/4.2.34
-   11) gni-headers/2.1-1.0402.7541.1.5.gem     28) craype-interlagos
-   12) xpmem/0.1-2.0402.45248.1.5.gem          29) cray-mpich/6.0.0
-   13) job/1.5.5-0.1_2.0402.45272.1.5.gem      30) pbs/12.1.404
-   14) csa/3.0.0-1_2.0402.45268.1.90.gem       31) java/jdk1.7.0_45
-   15) rca/1.0.0-2.0402.47290.7.1.gem          32) cmake/2.8.12.2-pgi
-   16) audit/1.0.0-1.0402.45273.1.86.gem       33) papi/5.2.0
-   17) ccm/2.2.0-1.0402.46086.4.120
+    10) dmapp/4.0.1-1.0402.7784.4.1.gem         27) PrgEnv-pgi/4.2.34
+    11) gni-headers/2.1-1.0402.7541.1.5.gem     28) craype-interlagos
+    12) xpmem/0.1-2.0402.45248.1.5.gem          29) cray-mpich/6.0.0
+    13) job/1.5.5-0.1_2.0402.45272.1.5.gem      30) pbs/12.1.404
+    14) csa/3.0.0-1_2.0402.45268.1.90.gem       31) java/jdk1.7.0_45
+    15) rca/1.0.0-2.0402.47290.7.1.gem          32) cmake/2.8.12.2-pgi
+    16) audit/1.0.0-1.0402.45273.1.86.gem       33) papi/5.2.0
+    17) ccm/2.2.0-1.0402.46086.4.120
 
 ## cmake optimized
-    CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
+`CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../`
 
 # haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
