@@ -42,7 +42,7 @@ CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="
 ## autoconf optimized with TAU
 ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
 
-# Garnet
+# garnet.erdc.hpc.mil Cray XE6 - 1.5 PFLOPS
 
     module load PrgEnv-pgi 
     module load cmake
@@ -69,9 +69,13 @@ CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="
    16) audit/1.0.0-1.0402.45273.1.86.gem       33) papi/5.2.0
    17) ccm/2.2.0-1.0402.46086.4.120
 
+## cmake optimized
 CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
 
-# Haise
+# haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
+
+    module load mkl
+    module swap mpi/intel/impi/4.1.3 mpi/intel/openmpi/1.8.4
 
     Currently Loaded Modulefiles:
     1) pbs                       4) mpi/intel/openmpi/1.8.4   7) totalview/8.10
