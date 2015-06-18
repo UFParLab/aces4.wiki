@@ -90,5 +90,12 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 #  EXPERIMENTAL AT OWN RISK spirit
 ../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
 
-# EXPERIMENTAL AT OWN RISK kilrain
+# EXPERIMENTAL AT OWN RISK kilrain.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
+
+    Currently Loaded Modulefiles:
+    1) pbs                       4) mpi/intel/openmpi/1.6.5   7) totalview/8.10
+    2) bct-env/0.1               5) mpscp/1.3a                8) mkl/14.0
+    3) compiler/intel/14.0       6) java64/jdk/1.7
+
+## autoconf optimized
 ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
