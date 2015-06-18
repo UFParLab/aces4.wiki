@@ -6,6 +6,26 @@ Compilation Table of Contents
 * [DOD Haise IBM iDataPlex](#haisenavohpcmil)
 * [DOE Titan Cray XK7](#titan)
 
+
+#### General Comments
+
+With -O3 intel (possibly GNU as well) the Norbert integral code needs -fp-model strict.  The equivalent for the PGI compiler is -Kieee and is also needed with -O3.
+
+The CMAKE -DCMAKE_BUILD_TYPE=Release option will often do most of the work, but not always which is the reasoning for including the flags you want in an autoconf manner.
+
+Building with clang is a bit funny for debugging, as the apple released clang is not identical to the LLVM project.  If you use the one bundled with XCode then be careful, otherwise its all as expected.
+
+Using --with-tau= is not reccomended at the moment as compared with selective compilation with the tau compiler directly.  Both work but the latter is more reliable.
+
+Obtaining the [gtest 1.7](http://googletest.googlecode.com/files/gtest-1.7.0.zip) suite is sometimes unreliable on the DOD machines using wget due to firewall settings.  
+
+On some HPC systems, when loading java the maxmem for the java virtual machine is set too small by default.  This will be problematic for the sialx compilation and can be overcome by either compiling locally and shipping the siox files over (these siox files are platform independent) or by just setting `_JAVA_OPTIONS="-Xmx1024m"`
+
+The QM tests are very comprehensive, if a basic test is needed directly running
+    mpirun -n 2 sial_qm --gtest_filter=Sial_QM.second_ccsdpt_test 
+    mpirun -n 2 sial_qm --gtest_filter=Sial_QM.test_test
+will check most of the quantum chemistry code paths.
+
 ---
 # MacBook Pro 
 
