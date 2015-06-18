@@ -29,6 +29,7 @@ Compilation Table of Contents
 
 * <http://hpc.ufl.edu>
 
+### modules
     module load intel/2013 
     module load openmpi/1.6.5 
     module load cuda tau/2.23 
@@ -61,6 +62,7 @@ Compilation Table of Contents
 * Cray XE6 - 1.5 PFLOPS
 * <http://www.erdc.hpc.mil/>
 
+### modules
     module load PrgEnv-pgi 
     module load cmake
     module swap pgi pgi/14.7.0
@@ -95,6 +97,7 @@ Compilation Table of Contents
 * IBM iDataPlex - 435 TFLOPS
 * <http://www.navydsrc.hpc.mil/>
 
+### modules
     module load mkl
     module swap mpi/intel/impi/4.1.3 mpi/intel/openmpi/1.8.4
 
@@ -114,6 +117,7 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 * Cray XK7
 * <https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/>
 
+### modules
     module load cmake/2.8.11.2
     module load ddt
     module swap pgi pgi/14.7.0
@@ -138,6 +142,7 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 
 ---
 #  EXPERIMENTAL AT OWN RISK spirit
+### modules
     Currently Loaded Modulefiles:
     1) costinit                       5) papi/5.3.0                     9) /app/startup/chgaccnt.module
     2) /app/startup/shell.module      6) intel-compilers/12.1.0        10) /app/startup/login2.module
@@ -149,6 +154,7 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 
 # EXPERIMENTAL AT OWN RISK kilrain.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
+### modules
     Currently Loaded Modulefiles:
     1) pbs                       4) mpi/intel/openmpi/1.6.5   7) totalview/8.10
     2) bct-env/0.1               5) mpscp/1.3a                8) mkl/14.0
