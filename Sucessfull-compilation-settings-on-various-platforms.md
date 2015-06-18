@@ -88,6 +88,12 @@ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64
 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
 #  EXPERIMENTAL AT OWN RISK spirit
+    Currently Loaded Modulefiles:
+    1) costinit                       5) papi/5.3.0                     9) /app/startup/chgaccnt.module
+    2) /app/startup/shell.module      6) intel-compilers/12.1.0        10) /app/startup/login2.module
+    3) /app/startup/alias.module      7) mpt/2.11
+    4) gamess/05dec14                 8) /app/startup/login.module
+
     ../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
 
 # EXPERIMENTAL AT OWN RISK kilrain.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
