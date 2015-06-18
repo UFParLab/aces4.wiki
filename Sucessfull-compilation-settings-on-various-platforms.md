@@ -14,7 +14,9 @@
 ## cmake serial version
     CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
 
-# hipergator
+# HiPerGator
+
+* <hpc.ufl.edu>
 
     module load intel/2013 
     module load openmpi/1.6.5 
