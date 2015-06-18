@@ -87,6 +87,30 @@
 LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
+# Titan
+
+    module load cmake/2.8.11.2
+    module load ddt
+    module swap pgi pgi/14.7.0
+
+    Currently Loaded Modulefiles:
+    1) modules/3.2.6.7                      14) dvs/2.5_0.9.0-1.0502.1873.1.142.gem
+    2) eswrap/1.1.0-1.020200.1231.0         15) rca/1.0.0-2.0502.53711.3.125.gem
+    3) craype-network-gemini                16) atp/1.7.5
+    4) craype/2.2.1                         17) PrgEnv-pgi/5.2.40
+    5) pgi/14.7.0                           18) cray-mpich/7.0.4
+    6) cray-libsci/13.0.1                   19) craype-interlagos
+    7) udreg/2.3.2-1.0502.9275.1.25.gem     20) lustredu/1.4
+    8) ugni/5.0-1.0502.9685.4.24.gem        21) DefApps
+    9) pmi/5.0.5-1.0000.10300.134.8.gem     22) site-aprun/1.0
+    10) dmapp/7.0.1-1.0502.9501.5.211.gem    23) aprun-usage/1.0
+    11) gni-headers/3.0-1.0502.9684.5.2.gem  24) altd/1.0
+    12) xpmem/0.1-2.0502.55507.3.2.gem       25) cmake/2.8.11.2
+    13) job/1.5.5-0.1_2.0502.54585.3.66.gem  26) ddt/4.2.2-39105
+
+## cmake automatic optimized
+    cmake -DCMAKE_BUILD_TYPE=Release ../
+
 #  EXPERIMENTAL AT OWN RISK spirit
     Currently Loaded Modulefiles:
     1) costinit                       5) papi/5.3.0                     9) /app/startup/chgaccnt.module
