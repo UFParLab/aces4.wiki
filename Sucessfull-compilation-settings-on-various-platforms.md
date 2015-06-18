@@ -1,0 +1,90 @@
+# MacBook Pro (Retina, 13-inch, Early 2015) OS X 10.10.3 i7
+
+* Apple LLVM version 6.1.0 (clang-602.0.53) (based on LLVM 3.6.0svn)
+* gfortran version 5.0.0 20141005 (experimental) (GCC)
+* open-mpi/1.8.4_1 (brew)
+* cmake from brew
+
+## autoconf with debug
+../configure CFLAGS="-g -O0 -ftrapv" CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" CC=mpicc CXX=mpic++ FC=mpif90 F77=mpif90
+
+## cmake with debug
+CFLAGS="-O0 -ftrapv -fshow-source-location" CXXFLAGS="-O0 -ftrapv -fshow-source-location" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+
+## cmake serial version
+CFLAGS="-O0 -ftrapv" CXXFLAGS="-O0 -ftrapv" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
+
+# hipergator
+
+    module load intel/2013 
+    module load openmpi/1.6.5 
+    module load cuda tau/2.23 
+    module load java 
+    module load cmake
+    module load python
+
+    Currently Loaded Modules:
+    1) intel/2013      6) java/1.8.0_31  11) jags/3.4.0      16) hdf5/1.8.9      21) libxml2/2.9.1
+    2) openmpi/1.6.5   7) cmake/3.1.0    12) root/5.34.17    17) libgmp/6.0.0    22) glpk/4.55
+    3) cuda/4.2        8) gsl/1.15       13) udunits/2.2.17  18) libgdal/1.11.1  23) lzo/2.09
+    4) pdt/3.20        9) boost/1.54.0   14) R/3.0.2         19) mkl/2012        24) python/2.7.6
+    5) tau/2.23       10) geos/3.3.8     15) netcdf/4.2      20) libxslt/1.1.28
+
+## cmake optimized
+FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
+
+## autoconf optimized
+../configure FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-xHost" CXXFLAGS=" -xHost" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
+
+## cmake debug
+CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+
+## autoconf optimized with TAU
+../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
+
+# Garnet
+
+    module load PrgEnv-pgi 
+    module load cmake
+    module swap pgi pgi/14.7.0
+    module load java
+    module load papi
+
+    Currently Loaded Modulefiles:
+    1) modules/3.2.6.7                         18) configuration/1.0-1.0402.45284.1.2.gem
+    2) eswrap/1.0.20-1.010102.662.0            19) hosts/1.0-1.0402.45251.1.86.gem
+    3) craype-network-gemini                   20) lbcd/2.1-1.0402.45245.1.2.gem
+    4) xt-asyncpe/5.24                         21) nodehealth/5.1-1.0402.45895.3.76.gem
+    5) pgi/14.7.0                              22) pdsh/2.26-1.0402.45278.1.1.gem
+    6) cray-libsci/12.1.00                     23) shared-root/1.0-1.0402.46893.3.17.gem
+    7) udreg/2.3.2-1.0402.7546.1.5.gem         24) switch/1.0-1.0402.45840.2.63.gem
+    8) ugni/5.0-1.0402.7551.1.10.gem           25) xe-sysroot/4.2.34
+    9) pmi/5.0.1-1.0000.9799.94.9.gem          26) atp/1.7.1
+   10) dmapp/4.0.1-1.0402.7784.4.1.gem         27) PrgEnv-pgi/4.2.34
+   11) gni-headers/2.1-1.0402.7541.1.5.gem     28) craype-interlagos
+   12) xpmem/0.1-2.0402.45248.1.5.gem          29) cray-mpich/6.0.0
+   13) job/1.5.5-0.1_2.0402.45272.1.5.gem      30) pbs/12.1.404
+   14) csa/3.0.0-1_2.0402.45268.1.90.gem       31) java/jdk1.7.0_45
+   15) rca/1.0.0-2.0402.47290.7.1.gem          32) cmake/2.8.12.2-pgi
+   16) audit/1.0.0-1.0402.45273.1.86.gem       33) papi/5.2.0
+   17) ccm/2.2.0-1.0402.46086.4.120
+
+CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" cmake -DCMAKE_Fortran_COMPILER=ftn ../
+
+# Haise
+
+    Currently Loaded Modulefiles:
+    1) pbs                       4) mpi/intel/openmpi/1.8.4   7) totalview/8.10
+    2) bct-env/0.1               5) mpscp/1.3a                8) mkl/14.0
+    3) compiler/intel/14.0       6) java64/jdk/1.7
+
+## autoconf optimized
+./configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++
+LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
+-lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
+
+#  EXPERIMENTAL AT OWN RISK spirit
+../configure CFLAGS=-O3 FFLAGS="-O3 -fp-model strict" CXXFLAGS=-O3 FCFLAGS="-O3 -fp-model strict" --with-papi=/app/wpostool/COST/papi-5.3.0/ CC=icc CXX="icpc -std=c++11" F77=ifort FC=ifort
+
+# EXPERIMENTAL AT OWN RISK kilrain
+../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
