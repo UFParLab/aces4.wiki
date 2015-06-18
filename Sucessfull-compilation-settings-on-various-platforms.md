@@ -16,7 +16,7 @@
 
 # HiPerGator
 
-* <hpc.ufl.edu>
+* <http://hpc.ufl.edu>
 
     module load intel/2013 
     module load openmpi/1.6.5 
@@ -45,6 +45,8 @@
     ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
 
 # garnet.erdc.hpc.mil Cray XE6 - 1.5 PFLOPS
+
+* <http://www.erdc.hpc.mil/>
 
     module load PrgEnv-pgi 
     module load cmake
@@ -76,6 +78,8 @@
 
 # haise.navo.hpc.mil IBM iDataPlex - 435 TFLOPS
 
+* <http://www.navydsrc.hpc.mil/>
+
     module load mkl
     module swap mpi/intel/impi/4.1.3 mpi/intel/openmpi/1.8.4
 
@@ -89,7 +93,9 @@
 LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
-# Titan
+# Titan Cray XK7
+
+* <https://www.olcf.ornl.gov/computing-resources/titan-cray-xk7/>
 
     module load cmake/2.8.11.2
     module load ddt
