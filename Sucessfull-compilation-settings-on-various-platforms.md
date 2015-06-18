@@ -9,13 +9,13 @@ Compilation Table of Contents
 
 #### General Comments
 
-With -O3 intel (possibly GNU as well) the Norbert integral code needs -fp-model strict.  The equivalent for the PGI compiler is -Kieee and is also needed with -O3.
+With `-O3` intel (possibly GNU as well) the Norbert integral code needs `-fp-model strict`.  The equivalent for the PGI compiler is `-Kieee` and is also needed with `-O3`.
 
-The CMAKE -DCMAKE_BUILD_TYPE=Release option will often do most of the work, but not always which is the reasoning for including the flags you want in an autoconf manner.
+The cmake `-DCMAKE_BUILD_TYPE=Release` option will often do most of the work, but not always which is the reasoning for including the flags you want in an autoconf manner.
 
 Building with clang is a bit funny for debugging, as the apple released clang is not identical to the LLVM project.  If you use the one bundled with XCode then be careful, otherwise its all as expected.
 
-Using --with-tau= is not reccomended at the moment as compared with selective compilation with the tau compiler directly.  Both work but the latter is more reliable.
+Using `--with-tau=` is not recommended at the moment as compared with selective compilation with the tau compiler directly.  Both work but the latter is more reliable.
 
 Obtaining the [gtest 1.7](http://googletest.googlecode.com/files/gtest-1.7.0.zip) suite is sometimes unreliable on the DOD machines using wget due to firewall settings.  
 
