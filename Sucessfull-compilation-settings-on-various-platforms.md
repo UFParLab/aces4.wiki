@@ -21,7 +21,8 @@ Obtaining the [gtest 1.7](http://googletest.googlecode.com/files/gtest-1.7.0.zip
 
 On some HPC systems, when loading java the maxmem for the java virtual machine is set too small by default.  This will be problematic for the sialx compilation and can be overcome by either compiling locally and shipping the siox files over (these siox files are platform independent) or by just setting `_JAVA_OPTIONS="-Xmx1024m"`
 
-The QM tests are very comprehensive, if a basic test is needed directly running
+The QM tests are very comprehensive, if a basic test is needed directly running    
+
     mpirun -n 2 sial_qm --gtest_filter=Sial_QM.second_ccsdpt_test 
     mpirun -n 2 sial_qm --gtest_filter=Sial_QM.test_test
 will check most of the quantum chemistry code paths.
