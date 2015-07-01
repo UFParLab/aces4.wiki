@@ -128,9 +128,7 @@ will check most of the quantum chemistry code paths.
     3) compiler/intel/14.0       6) java64/jdk/1.7
 
 ## autoconf optimized
-    ./configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++
-LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 
--lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
 ---
 # Titan 
