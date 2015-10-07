@@ -130,6 +130,11 @@ will check most of the quantum chemistry code paths.
 ## autoconf optimized
     ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core"
 
+## autoconf -02 -g
+    ../configure F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core" CFLAGS="-Zp8 -xHost -O2 -g" FFLAGS="-Zp8 -fp-model strict -xHost -O2 -g" FCLAGS="-Zp8 -fp-model strict -xHost -O2 -g" CXXFLAGS="-Zp8 -xHost -O2 -g"
+
+## autoconf debug
+    ../configure F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core" CXXFLAGS="-O0 -traceback -debug all -g" CFLAGS="-O0 -traceback -debug all -g" FFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g" FCFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g"
 ---
 # Titan 
 
