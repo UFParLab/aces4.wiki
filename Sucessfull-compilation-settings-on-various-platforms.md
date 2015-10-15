@@ -135,6 +135,36 @@ will check most of the quantum chemistry code paths.
 
 ## autoconf debug
     ../configure F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core" CXXFLAGS="-O0 -traceback -debug all -g" CFLAGS="-O0 -traceback -debug all -g" FFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g" FCFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g"
+
+---
+# Armstrong/Shepard
+
+### modules
+    module swap PrgEnv-cray PrgEnv-pgi
+    module load costinit
+    module load cmake
+    module swap pgi pgi/15.7.0
+    module load java
+    export _JAVA_OPTIONS=-Xmx1024m
+    1) modules/3.2.6.7                      15) ugni/5.0-1.0502.9685.4.24.ari
+    2) eswrap/1.1.0-1.020200.1231.0         16) pmi/5.0.3-1.0000.9981.128.2.ari
+    3) switch/1.0-1.0502.54233.2.96.ari     17) dmapp/7.0.1-1.0502.9501.5.219.ari
+    4) craype-network-aries                 18) gni-headers/3.0-1.0502.9684.5.2.ari
+    5) craype/2.2.0                         19) xpmem/0.1-2.0502.55507.3.2.ari
+    6) cray-mpich/6.3.1                     20) dvs/2.5_0.9.0-1.0502.1873.1.145.ari
+    7) pbs                                  21) alps/5.2.1-2.0502.9041.11.6.ari
+    8) craype-ivybridge                     22) rca/1.0.0-2.0502.53711.3.127.ari
+    9) bct-env/0.1                          23) atp/1.7.2
+    10) mpscp/1.3a                           24) PrgEnv-pgi/5.2.40
+    11) totalview-support                    25) costinit/q3_2014
+    12) totalview/8.13.0                     26) cmake/3.0.0-intel
+    13) pgi/15.7.0                           27) java/jdk1.7.0_45
+    14) udreg/2.3.2-1.0502.9275.1.12.ari
+
+## autoconf optimized
+    ../configure CFLAGS="-Mcache_align -O3 -Kieee" CXXFLAGS="-Mcache_align -O3 -Kieee" FFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" FCFLAGS="-Mcache_align -O3 -Kieee -Mpreprocess" CC=cc CXX=CC FC=ftn F77=ftn
+
+
 ---
 # Titan 
 
