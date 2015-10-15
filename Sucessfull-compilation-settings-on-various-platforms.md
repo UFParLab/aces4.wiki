@@ -4,12 +4,16 @@ Compilation Table of Contents
 * [HiPerGator @ University of Florida](#hipergator)
 * [DOD Garnet Cray XE6](#garneterdchpcmil)
 * [DOD Haise IBM iDataPlex](#haisenavohpcmil)
+* [DOD Armstrong Cray XC30](#armstrongnavydsrchpcmil)
+* [DOD Shepard Cray XC30](#shepardnavydsrchpcmil)
 * [DOE Titan Cray XK7](#titan)
 
 
 #### General Comments
 
 With `-O3` intel (possibly GNU as well) the Norbert integral code needs `-fp-model strict`.  The equivalent for the PGI compiler is `-Kieee` and is also needed with `-O3`.
+
+WARNING jsoncpp needs to be compiled with no optimization with PGI compilers.
 
 The cmake `-DCMAKE_BUILD_TYPE=Release` option will often do most of the work, but not always which is the reasoning for including the flags you want in an autoconf manner.
 
@@ -137,7 +141,12 @@ will check most of the quantum chemistry code paths.
     ../configure F77=mpif90 FC=mpif90 CC=mpicc CXX=mpic++ LDFLAGS="-L/site/intel/composer_xe_2013_sp1.2.144/mkl/lib/intel64 -lmkl_intel_lp64 -lmkl_lapack95_lp64 -lmkl_sequential -lmkl_core" CXXFLAGS="-O0 -traceback -debug all -g" CFLAGS="-O0 -traceback -debug all -g" FFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g" FCFLAGS="-O2 -traceback -check all,noarg_temp_created -debug all -g"
 
 ---
-# Armstrong/Shepard
+# armstrong.navydsrc.hpc.mil
+* Cray XC30 - 786 TFLOPS
+# shepard.navydsrc.hpc.mil
+* Cray XC30 - 817 TFLOPS
+
+*These two systems are identical and share queue allocations
 
 ### modules
     module swap PrgEnv-cray PrgEnv-pgi
