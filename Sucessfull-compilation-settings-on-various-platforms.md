@@ -143,6 +143,7 @@ will check most of the quantum chemistry code paths.
 ---
 # armstrong.navydsrc.hpc.mil
 * Cray XC30 - 786 TFLOPS
+---
 # shepard.navydsrc.hpc.mil
 * Cray XC30 - 817 TFLOPS
 
