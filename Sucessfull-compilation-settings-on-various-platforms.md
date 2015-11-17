@@ -40,14 +40,16 @@ will check most of the quantum chemistry code paths.
 * open-mpi/1.8.4_1 (brew)
 * cmake from brew
 
+Xcode 7.1 allows -fsanitize=address but seems to cause weird compile errors.
+
 ## autoconf with debug (Xcode 7.1)
-    ../configure CFLAGS="-g -O0 -ftrapv -fsanitize=address" CXXFLAGS="-g -O0 -ftrapv -fsanitize=address" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" CC=mpicc CXX=mpic++ FC=mpif90 F77=mpif90
+    ../configure CFLAGS="-g -O0 -ftrapv " CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" CC=mpicc CXX=mpic++ FC=mpif90 F77=mpif90
 
 ## cmake with debug  (Xcode 7.1)
-    CFLAGS="-O0 -ftrapv -fshow-source-location -fsanitize=address" CXXFLAGS="-O0 -ftrapv -fshow-source-location -fsanitize=address" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+    CFLAGS="-g -O0 -ftrapv " CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
 
 ## cmake serial version  (Xcode 7.1)
-    CFLAGS="-O0 -ftrapv -fshow-source-location -fsanitize=address" CXXFLAGS="-O0 -ftrapv -fshow-source-location -fsanitize=address" FFLAGS="-O0 -fbacktrace -fcheck=all" FCFLAGS="-O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
+    CFLAGS="-g -O0 -ftrapv " CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
 
 ---
 # HiPerGator
