@@ -75,7 +75,7 @@ Xcode 7.1 allows -fsanitize=address but seems to cause weird compile errors.
     FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
 
 ## autoconf optimized
-    ../configure FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-xHost" CXXFLAGS=" -xHost" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
 
 ## cmake debug
     CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
