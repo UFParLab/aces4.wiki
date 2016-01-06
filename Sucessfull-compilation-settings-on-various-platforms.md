@@ -28,7 +28,7 @@ On some HPC systems, when loading java the maxmem for the java virtual machine i
 The QM tests are very comprehensive, if a basic test is needed directly running    
 
     mpirun -n 2 sial_qm --gtest_filter=Sial_QM.second_ccsdpt_test 
-    mpirun -n 2 sial_qm --gtest_filter=Sial_QM.test_test
+    mpirun -n 2 sial_qm --gtest_filter=Sial_QM.eom_test
 will check most of the quantum chemistry code paths.
 
 ---
