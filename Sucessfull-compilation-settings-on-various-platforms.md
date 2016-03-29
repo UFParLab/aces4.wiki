@@ -65,7 +65,7 @@ Xcode 7.1 allows -fsanitize=address but seems to cause weird compile errors.
     module load python
 
     Currently Loaded Modules:
-  1) intel/2016.0.109   2) openmpi/1.10.1   3) cmake/3.1.0   4) git/1.9.0   5) java/1.8.0_31
+    1) intel/2016.0.109   2) openmpi/1.10.1   3) cmake/3.1.0   4) git/1.9.0   5) java/1.8.0_31
 
 ## cmake optimized
     FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
