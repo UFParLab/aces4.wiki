@@ -1,6 +1,7 @@
 Compilation Table of Contents
 
 * [MacBook Pro](#macbook-pro)
+* [HiPerGator2 @ University of Florida](#hipergator2)
 * [HiPerGator @ University of Florida](#hipergator)
 * [DOD Garnet Cray XE6](#garneterdchpcmil)
 * [DOD Haise IBM iDataPlex](#haisenavohpcmil)
