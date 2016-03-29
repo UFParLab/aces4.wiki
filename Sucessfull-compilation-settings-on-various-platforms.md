@@ -52,6 +52,33 @@ Xcode 7.1 allows -fsanitize=address but seems to cause weird compile errors.
     CFLAGS="-g -O0 -ftrapv " CXXFLAGS="-g -O0 -ftrapv" FFLAGS="-g -O0 -fbacktrace -fcheck=all" FCFLAGS="-g -O0 -fbacktrace -fcheck=all" cmake -DCMAKE_BUILD_TYPE=Debug -DHAVE_MPI=OFF -Wno-dev ../
 
 ---
+# HiPerGator2
+
+* <http://hpc.ufl.edu>
+
+### modules
+    module load intel/2016.0.109 
+    module load openmpi/1.10.1
+    module load java 
+    module load cmake
+    module load python
+
+    Currently Loaded Modules:
+  1) intel/2016.0.109   2) openmpi/1.10.1   3) cmake/3.1.0   4) git/1.9.0   5) java/1.8.0_31
+
+## cmake optimized
+    FFLAGS="-Zp8 -fp-model strict -xHost" FCFLAGS="-Zp8 -fp-model strict -xHost " CFLAGS="-Zp8 -xHost" CXXFLAGS="-Zp8 -xHost" cmake -DCMAKE_BUILD_TYPE=Release -Wno-dev ../
+
+## autoconf optimized
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=mpicc CXX=mpicxx F77=mpif90 FC=mpif90
+
+## cmake debug
+    CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
+
+## autoconf optimized with TAU
+    ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
+
+---
 # HiPerGator
 
 * <http://hpc.ufl.edu>
