@@ -2,13 +2,13 @@
 ***
 ## excalibur.arl.hpc.mil
 
-* change NODES to the number of 32core nodes.  
-* change FOONAME to a shortened name of your job.  
-* change FOO to the name of the FOO.dat.
-* submit from the location of your FOO.dat, the job will move to the scratch directory then copy information back.
+change NODES to the number of 32core nodes.  
+change FOONAME to a shortened name of your job.  
+change FOO to the name of the FOO.dat.
+submit from the location of your FOO.dat, the job will move to the scratch directory then copy information back.
 
 
-
+`
     #! /bin/bash
     ## Required PBS Directives --------------------------------------
     #PBS -A
@@ -57,3 +57,4 @@
     Working directory: $PBS_O_WORKDIR
     `tail aces4.l`
     EOF
+`
