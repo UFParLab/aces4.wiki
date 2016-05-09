@@ -7,6 +7,8 @@
 * change FOO to the name of the FOO.dat.
 * submit from the location of your FOO.dat, the job will move to the scratch directory then copy information back.
 
+
+
     #! /bin/bash
     ## Required PBS Directives --------------------------------------
     #PBS -A
