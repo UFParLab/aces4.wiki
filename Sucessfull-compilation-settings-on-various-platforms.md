@@ -76,6 +76,28 @@ Xcode 7.1 allows -fsanitize=address but seems to cause weird compile errors.
 ## cmake debug
     CXXFLAGS="-O0 -traceback -debug all" CFLAGS="-O0 -traceback -debug all" FFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" FCFLAGS="-O0 -traceback -check all,noarg_temp_created -debug all" cmake -DCMAKE_BUILD_TYPE=Debug -Wno-dev ../
 
+### Notes
+* If you face this error:
+```
+[ 64%] Building CXX object CMakeFiles/test_sial.dir/sia/test/test_sial.cpp.o
+[ 64%] Linking CXX executable test_sial
+libtensordil.a(tensor_dil_omp.F90.o): In function `tensor_size_by_shape_':
+tensor_dil_omp.F90:(.text+0x137): undefined reference to `for__rtc_uninit_use_src'
+libtensordil.a(tensor_dil_omp.F90.o): In function `get_contraction_ptrn_':
+tensor_dil_omp.F90:(.text+0x896): undefined reference to `for__rtc_uninit_use_src'
+libtensordil.a(tensor_dil_omp.F90.o): In function `tensor_block_init__':
+tensor_dil_omp.F90:(.text+0x1997): undefined reference to `for__rtc_uninit_use_src'
+libtensordil.a(tensor_dil_omp.F90.o): In function `tensor_block_scale__':
+tensor_dil_omp.F90:(.text+0x235b): undefined reference to `for__rtc_uninit_use_src'
+libtensordil.a(tensor_dil_omp.F90.o): In function `tensor_block_norm2__':
+tensor_dil_omp.F90:(.text+0x2858): undefined reference to `for__rtc_uninit_use_src'
+libtensordil.a(tensor_dil_omp.F90.o):tensor_dil_omp.F90:(.text+0x2ddf): more undefined references to `for__rtc_uninit_use_src' follow
+make[2]: *** [test_sial] Error 1
+make[1]: *** [CMakeFiles/test_sial.dir/all] Error 2
+make: *** [all] Error 2
+```
+Remove the flag `-check all,noarg_temp_created` from `FFLAGS` and `FCFLAGS`, [work around reference]( https://software.intel.com/en-us/forums/intel-visual-fortran-compiler-for-windows/topic/601355).
+
 ## autoconf optimized with TAU
     ../configure CFLAGS="-Zp8 -xHost -O3" FFLAGS="-Zp8 -fp-model strict -xHost -O3" FCLAGS="-Zp8 -fp-model strict -xHost -O3" CXXFLAGS="-Zp8 -xHost -O3" CC=taucc CXX=taucxx F77=tauf90 FC=tauf90
 
